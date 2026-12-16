@@ -9,7 +9,7 @@ const corredorY = () => H * (celular ? 0.5 : 0.6);
 function medir() {
     W = raiz.clientWidth; H = innerHeight; celular = W <= 820; dpr = Math.min(devicePixelRatio || 1, 1.75); tela.width = W * dpr; tela.height = H * dpr; L = celular ? W * 0.21 : W * 0.125;
     const cy = corredorY(); marcas = $$('section').map((s) => { const r = s.getBoundingClientRect(); return r.top + scrollY; });
-    marcas[0] = cy; largadaY = $('h1').getBoundingClientRect().top + scrollY + (celular ? -18 : parseFloat(getComputedStyle($('h1')).fontSize) * 1.225); fimY = marcas[5] + (celular ? 120 : H * 0.14); marcas[5] = fimY;
+    marcas[0] = cy; largadaY = $('h1').getBoundingClientRect().top + scrollY + (celular ? -18 : parseFloat(getComputedStyle($('h1')).fontSize) * 1.27); fimY = marcas[5] + (celular ? 120 : H * 0.14); marcas[5] = fimY;
     // o grão da borracha: um ladrilho sorteado uma vez só
     grao = document.createElement('canvas'); grao.width = grao.height = 220; const q = grao.getContext('2d');
     for (let i = 0; i < 2600; i++) { q.fillStyle = Math.random() < 0.5 ? 'rgba(70,14,6,.17)' : 'rgba(255,190,165,.11)'; q.fillRect(Math.random() * 220, Math.random() * 220, 1.6, 1.6); }
