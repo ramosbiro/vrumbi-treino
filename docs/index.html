@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vrumbi Treino: esta página tem 5 km</title>
+<meta name="description" content="Aplicativo de treinos para Android e Wear OS, em preparação: GPS, plano de corrida que se ajusta a você, batimentos e histórico, com os dados guardados no seu aparelho.">
+<meta property="og:title" content="Vrumbi Treino: esta página tem 5 km">
+<meta property="og:description" content="Role para correr. Treinos com GPS, plano de corrida e batimentos, para Android e Wear OS. Em preparação.">
+<meta property="og:image" content="https://ramosbiro.github.io/vrumbi-treino/img/capa.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14201b">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/sofiasansextracondensed.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/sofiasans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="pista" aria-hidden="true"></canvas>
+<header>
+  <a class="marca" href="#largada"><img src="icone.svg" width="36" height="36" alt=""><span>Vrumbi Treino</span></a>
+  <div class="placar" aria-hidden="true"><b id="tempo">0:00.0</b><span><i id="dist">0,00</i> km</span></div>
+  <button class="idioma" type="button">EN</button>
+</header>
+<main>
+  <section id="largada" data-km="0">
+    <div class="caixa">
+      <h1 data-en="This page is 5 km long">Esta página tem 5 km</h1>
+      <p data-en="Scroll to run. Vrumbi Treino will record the real ones.">Role para correr. Os de verdade, o Vrumbi Treino vai gravar.</p>
+      <p class="estado" data-en="App in preparation">Aplicativo em preparação</p>
+    </div>
+  </section>
+
+  <section data-km="1">
+    <div class="caixa lado">
+      <div>
+        <h2 data-en="Press start and go">Aperte e vá</h2>
+        <p data-en="GPS draws the route and the app works out pace, elevation, cadence and splits. Stop at a traffic light and it pauses by itself.">O GPS desenha o percurso e o app calcula ritmo, subida, cadência e parciais. Parou no semáforo, ele pausa sozinho.</p>
+        <p data-en="There are 45 activities, from running and cycling to swimming and weights.">São 45 atividades, da corrida e da bicicleta à natação e à musculação.</p>
+      </div>
+      <img class="fone" src="img/corrida.webp" width="540" height="1145" alt="Resumo de uma corrida de 5,17 km com mapa, ritmo, passos e batimentos">
+    </div>
+  </section>
+
+  <section data-km="2">
+    <div class="caixa lado">
+      <div>
+        <h2 data-en="A plan at your pace">Um plano no seu ritmo</h2>
+        <p data-en="Choose 5 km, 10 km, half or full marathon and the days you can run. The paces come from your own runs and go up as you improve.">Escolha 5 km, 10 km, meia ou maratona e os dias em que você pode correr. Os ritmos saem das suas próprias corridas e sobem quando você evolui.</p>
+        <div class="conta">
+          <label for="cinco"><span data-en="Your 5 km time">Seu tempo nos 5 km</span> <output id="cincoT" for="cinco"></output></label>
+          <input id="cinco" type="range" min="840" max="2700" step="15" value="1680">
+          <dl id="provas"></dl>
+          <small data-en="Estimate by Riegel's formula, for training as long as the race asks.">Estimativa pela fórmula de Riegel, para quem treina o que a prova pede.</small>
+        </div>
+      </div>
+      <img class="fone" src="img/plano.webp" width="540" height="1145" loading="lazy" alt="Plano de corrida de 5 km com os treinos de cada semana">
+    </div>
+  </section>
+
+  <section data-km="3">
+    <div class="caixa lado">
+      <div>
+        <h2 data-en="Your heart sets the effort">O coração dá a medida</h2>
+        <p data-en="Follow your heart rate on a Wear OS watch or a Bluetooth strap. When you finish, you see how long you spent in each zone.">Acompanhe os batimentos por um relógio Wear OS ou por uma cinta Bluetooth. No fim, você vê quanto tempo passou em cada zona.</p>
+        <p data-en="Start, pause and finish from your wrist: the phone records the route and gets your heart rate live.">Comece, pause e encerre pelo pulso: o celular grava o percurso e recebe os batimentos ao vivo.</p>
+      </div>
+      <img class="fone" src="img/zonas.webp" width="540" height="1145" loading="lazy" alt="Batimentos médios e máximos e o tempo em cada zona de esforço">
+    </div>
+  </section>
+
+  <section data-km="4">
+    <div class="caixa lado dois">
+      <div>
+        <h2 data-en="Your data stays with you">O que é seu fica com você</h2>
+        <p data-en="Workouts and health data are stored on your phone. To bring your history or take it elsewhere, use Health Connect or a GPX file.">Treinos e dados de saúde ficam guardados no seu celular. Para trazer o histórico ou levar para outro lugar, use a Conexão Saúde ou um arquivo GPX.</p>
+      </div>
+      <div class="par"><img class="fone" src="img/treinos.webp" width="540" height="1145" loading="lazy" alt="Resumo da semana, metas do dia e condicionamento"><img class="fone" src="img/medalhas.webp" width="540" height="1145" loading="lazy" alt="Medalhas por treinos e distâncias"></div>
+    </div>
+  </section>
+
+  <section id="chegada" data-km="5">
+    <div class="caixa">
+      <p class="fim" data-en="Finish">Chegada</p>
+      <h2 id="resultado" role="status"></h2>
+      <p data-en="The screens on this page are real and already work inside Vrumbi, our GPS. Vrumbi Treino brings the same workouts, with this same interface, to an app of its own.">As telas desta página são reais e já funcionam dentro do Vrumbi, o nosso GPS. O Vrumbi Treino leva os mesmos treinos, com esta mesma interface, para um aplicativo só dele.</p>
+      <div class="acoes"><a class="botao" href="https://ramosbiro.github.io/vrumbi/" data-en="Use it in Vrumbi today">Usar no Vrumbi hoje</a><a class="botao sutil" href="https://github.com/ramosbiro/vrumbi-treino" data-en="Follow the project">Acompanhar o projeto</a><button class="botao sutil" id="denovo" type="button" data-en="Run again">Correr de novo</button></div>
+    </div>
+  </section>
+</main>
+<footer><span>© 2026 Leandro Ramos</span><a href="https://ramosbiro.github.io/vrumbi/">Vrumbi</a><a href="https://ramosbiro.github.io/vrumbi-clima/">Vrumbi Clima</a><a href="https://ramosbiro.github.io/wakedrim/">Wakedrim</a><a href="https://github.com/ramosbiro">GitHub</a></footer>
+<script src="pista.js"></script>
+</body>
+</html>
