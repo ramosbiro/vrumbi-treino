@@ -1,0 +1,27 @@
+{
+  "nome": "Vrumbi Treino",
+  "versao": "0.1.0",
+  "codigo": 1,
+  "data": "17/12/2026",
+  "tamanho": 8344208,
+  "sha256": "a4d9670270b988781206cfe8b501bcecc148801c525129b738fd9a0c73cfac8f",
+  "apk": "https://github.com/ramosbiro/vrumbi-treino/releases/download/v0.1.0/VrumbiTreino-0.1.0.apk",
+  "notas": [
+    "Primeira versão: os treinos do Vrumbi num aplicativo só deles, com GPS, plano de corrida, batimentos, metas, medalhas, saúde e widgets."
+  ],
+  "versoes": [
+    {
+      "versao": "0.1.0",
+      "data": "17/12/2026",
+      "itens": [
+        "Primeira versão: os treinos do Vrumbi num aplicativo só deles, com GPS, plano de corrida, batimentos, metas, medalhas, saúde e widgets."
+      ],
+      "en": [
+        "First version: the Vrumbi workouts in an app of their own, with GPS, running plan, heart rate, goals, medals, health and widgets."
+      ],
+      "es": [
+        "Primera versión: los entrenamientos de Vrumbi en una app propia, con GPS, plan de carrera, pulsaciones, metas, medallas, salud y widgets."
+      ]
+    }
+  ]
+}
