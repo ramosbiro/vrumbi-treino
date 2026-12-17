@@ -4,9 +4,10 @@
 
 **Treinos com GPS, plano de corrida e batimentos.** · **[Site](https://ramosbiro.github.io/vrumbi-treino/)** · [English](README.en.md)
 
-> 🚧 **Em preparação (dezembro de 2026).** Ainda não há versão separada para baixar. Os treinos já funcionam dentro do [Vrumbi](https://ramosbiro.github.io/vrumbi/), com esta mesma interface.
+### [⬇️ Baixar para Android](https://github.com/ramosbiro/vrumbi-treino/releases/latest)
+Android 7 ou mais novo, 8 MB, 18 idiomas. Sem anúncios e sem cadastro. Depois de instalado, ele se atualiza sozinho. [Histórico de versões](CHANGELOG.md)
 
-O Vrumbi Treino leva o módulo de treinos do Vrumbi para um aplicativo só dele.
+O Vrumbi Treino são os treinos do [Vrumbi](https://ramosbiro.github.io/vrumbi/) num aplicativo só deles, para quem quer correr, pedalar ou cuidar da saúde sem levar um GPS inteiro. Os dois usam o mesmo código: o que melhora num, melhora no outro.
 
 <div align="center">
 
@@ -14,7 +15,7 @@ O Vrumbi Treino leva o módulo de treinos do Vrumbi para um aplicativo só dele.
 
 </div>
 
-## O que já funciona no Vrumbi
+## O que ele faz
 
 | | |
 |---|---|
@@ -23,7 +24,18 @@ O Vrumbi Treino leva o módulo de treinos do Vrumbi para um aplicativo só dele.
 | 📅 **Plano de corrida** | 5 km, 10 km, meia e maratona, com ritmos tirados das suas corridas |
 | ❤️ **Batimentos** | Relógio Wear OS ou cinta Bluetooth, com tempo em cada zona |
 | 🏅 **Metas e medalhas** | Por dia, por semana e por distância |
+| 😴 **Saúde** | Passos, sono, peso, água e o que os seus aplicativos guardam na Conexão Saúde (Android 8 ou mais novo) |
+| 📱 **Widgets** | Treino do dia, passos, treinos da semana e iniciar treino |
 | 🔒 **Dados no aparelho** | Conexão Saúde (Health Connect) e GPX para trazer ou levar o histórico |
+
+## No relógio
+O arquivo `VrumbiTreino-Relogio` é o aplicativo para relógios com Wear OS: mostra os batimentos ao vivo e começa, pausa e encerra pelo pulso. Por enquanto ele se instala por cabo ou Wi-Fi, pelo modo desenvolvedor do relógio; o passo a passo está em Configurações > Relógio. Ele é o mesmo do Vrumbi, com outra identidade, e esta primeira versão ainda não foi conferida num relógio de verdade.
+
+## Privacidade
+Sem anúncios, sem cadastro e sem coleta. Percursos, batimentos e dados de saúde ficam no aparelho; a cópia de segurança vai só para o lugar que você escolher. O mapa é baixado do OpenFreeMap, que recebe a região mostrada, como em qualquer mapa.
+
+## Feito com
+JavaScript, Capacitor, Java e Kotlin, com gravação, widgets e Conexão Saúde nativos do Android. Mapa: OpenFreeMap, © OpenMapTiles, © OpenStreetMap.
 
 ## O site
 A [página](https://ramosbiro.github.io/vrumbi-treino/) é uma corrida de 5 km numa pista de atletismo: rolar é correr, e o cronômetro é de verdade. As telas mostram um perfil de exemplo.
