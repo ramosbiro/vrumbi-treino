@@ -1,15 +1,36 @@
 {
   "nome": "Vrumbi Treino",
-  "versao": "0.1.0",
-  "codigo": 1,
-  "data": "17/12/2026",
-  "tamanho": 8344208,
-  "sha256": "a4d9670270b988781206cfe8b501bcecc148801c525129b738fd9a0c73cfac8f",
-  "apk": "https://github.com/ramosbiro/vrumbi-treino/releases/download/v0.1.0/VrumbiTreino-0.1.0.apk",
+  "versao": "0.2.0",
+  "codigo": 2,
+  "data": "30/12/2026",
+  "tamanho": 8355212,
+  "sha256": "20212a6b1985d357608695e66f425c0e7a8e154d43581a6ceb70017188ab49b4",
+  "apk": "https://github.com/ramosbiro/vrumbi-treino/releases/download/v0.2.0/VrumbiTreino-0.2.0.apk",
   "notas": [
-    "Primeira versão: os treinos do Vrumbi num aplicativo só deles, com GPS, plano de corrida, batimentos, metas, medalhas, saúde e widgets."
+    "Intervalado com sinais diferentes: no fim do tiro tocam 2 bipes, no fim do descanso um bipe longo (hora de correr). Nos 3 últimos segundos, 3, 2, 1.",
+    "Minha rotina: escolha o sinal do fim de cada etapa (1, 2 ou 3 bipes, ou bipe longo) e ouça na hora.",
+    "Modelos prontos de corrida: Pirâmide (1-2-3-2-1 min), Fartlek 30/30 e Tiros de 200 m; e o Circuito de academia."
   ],
   "versoes": [
+    {
+      "versao": "0.2.0",
+      "data": "30/12/2026",
+      "itens": [
+        "Intervalado com sinais diferentes: no fim do tiro tocam 2 bipes, no fim do descanso um bipe longo (hora de correr). Nos 3 últimos segundos, 3, 2, 1.",
+        "Minha rotina: escolha o sinal do fim de cada etapa (1, 2 ou 3 bipes, ou bipe longo) e ouça na hora.",
+        "Modelos prontos de corrida: Pirâmide (1-2-3-2-1 min), Fartlek 30/30 e Tiros de 200 m; e o Circuito de academia."
+      ],
+      "en": [
+        "Intervals with different signals: 2 beeps when a repeat ends, a long beep when the rest ends (time to run). In the last 3 seconds, 3, 2, 1.",
+        "My routine: choose the signal at the end of each step (1, 2 or 3 beeps, or a long beep) and hear it right away.",
+        "Ready-made running templates: Pyramid (1-2-3-2-1 min), Fartlek 30/30 and 200 m repeats; and the gym Circuit."
+      ],
+      "es": [
+        "Intervalos con señales distintas: 2 pitidos al terminar la serie, un pitido largo al terminar el descanso (a correr). En los 3 últimos segundos, 3, 2, 1.",
+        "Mi rutina: elige la señal del final de cada etapa (1, 2 o 3 pitidos, o pitido largo) y escúchala al momento.",
+        "Modelos de carrera listos: Pirámide (1-2-3-2-1 min), Fartlek 30/30 y Series de 200 m; y el Circuito de gimnasio."
+      ]
+    },
     {
       "versao": "0.1.0",
       "data": "17/12/2026",
