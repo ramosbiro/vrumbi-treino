@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script>/* a file that did not arrive is asked for again, and the page never stays bare */addEventListener('error',e=>{const t=e.target,u=t&&(t.href||t.src);if(!u||!/^(LINK|SCRIPT)$/.test(t.tagName))return;if(t.tagName==='LINK'){if(t.rel!=='stylesheet')return;const n=+(t.dataset.n||0)+1;if(n<5)setTimeout(()=>{const l=t.cloneNode();l.dataset.n=n;l.href=u.replace(/[?&]again=\d+/,'')+(u.replace(/[?&]again=\d+/,'').includes('?')?'&':'?')+'again='+n;t.replaceWith(l)},500*n)}else{try{const k='again'+location.pathname,n=+(sessionStorage[k]||0);if(n<2){sessionStorage[k]=n+1;setTimeout(()=>location.reload(),900*(n+1))}}catch{}}},true)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vrumbi Treino: esta página tem 5 km</title>
 <meta name="description" content="Aplicativo de treinos para Android: GPS, plano de corrida que se ajusta a você, batimentos e histórico, com os dados guardados no seu aparelho.">
@@ -14,7 +15,7 @@
 <link rel="preload" href="fontes/sofiasansextracondensed.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/sofiasans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/idiomas/vida.css?v=2">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=7b689c94">
 </head>
 <body>
 <canvas id="pista" aria-hidden="true"></canvas>
@@ -98,6 +99,6 @@
 </div></div>
 </main>
 <footer><span>© 2026 Leandro Ramos</span><a href="https://ramosbiro.github.io/vrumbi/">Vrumbi</a><a href="https://ramosbiro.github.io/vrumbi-clima/">Vrumbi Clima</a><a href="https://ramosbiro.github.io/wakedrim/">Wakedrim</a><a href="https://github.com/ramosbiro">GitHub</a></footer>
-<script src="pista.js"></script>
+<script src="pista.js?v=64155d3d"></script>
 </body>
 </html>
