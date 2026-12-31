@@ -22,6 +22,15 @@ Vrumbi Treino is the workout side of [Vrumbi](https://ramosbiro.github.io/vrumbi
 
 The `VrumbiTreino-Relogio` file is the Wear OS app (live heart rate; start, pause and finish from the wrist). For now it is installed through the watch's developer mode, and this first version has not been checked on a real watch yet.
 
+## Technology
+JavaScript and Capacitor on the screen; Java and Kotlin in the recording, the widgets, Health Connect and the watch; MapLibre GL in the map.
+
+Recording does not depend on the screen: an Android service receives GPS, steps and heart rate, decides the auto pause, speaks the instructions and writes the route to a file during the workout. The screen only shows it. The app is a separate build of the Vrumbi source, and so is the watch app.
+
+Architecture, decisions, numbers and limits: **[TECHNOLOGY.md](TECHNOLOGY.md)**
+
+## The website
+
 The [website](https://ramosbiro.github.io/vrumbi-treino/?lang=en) is a 5 km run on an athletics track: scrolling is running, and the clock is real. The screens show a sample profile.
 
 ---

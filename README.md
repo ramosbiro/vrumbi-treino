@@ -32,10 +32,16 @@ O Vrumbi Treino são os treinos do [Vrumbi](https://ramosbiro.github.io/vrumbi/)
 O arquivo `VrumbiTreino-Relogio` é o aplicativo para relógios com Wear OS: mostra os batimentos ao vivo e começa, pausa e encerra pelo pulso. Por enquanto ele se instala por cabo ou Wi-Fi, pelo modo desenvolvedor do relógio; o passo a passo está em Configurações > Relógio. Ele é o mesmo do Vrumbi, com outra identidade, e esta primeira versão ainda não foi conferida num relógio de verdade.
 
 ## Privacidade
-Sem anúncios, sem cadastro e sem coleta. Percursos, batimentos e dados de saúde ficam no aparelho; a cópia de segurança vai só para o lugar que você escolher. O mapa é baixado do OpenFreeMap, que recebe a região mostrada, como em qualquer mapa.
+Sem anúncios, sem cadastro e sem coleta. Percursos, batimentos e dados de saúde ficam no aparelho; a cópia de segurança em arquivo vai só para o lugar que você escolher. O backup do Android, se estiver ligado no celular, guarda os ajustes e os resumos na sua conta Google. O mapa é baixado do OpenFreeMap (e da Esri, na vista de satélite), que recebe a região mostrada, como em qualquer mapa.
 
-## Feito com
-JavaScript, Capacitor, Java e Kotlin, com gravação, widgets e Conexão Saúde nativos do Android. Mapa: OpenFreeMap, © OpenMapTiles, © OpenStreetMap.
+## Tecnologia
+JavaScript e Capacitor na tela; Java e Kotlin na gravação, nos widgets, na Conexão Saúde e no relógio; MapLibre GL no mapa.
+
+A gravação não depende da tela: um serviço do Android recebe o GPS, os passos e os batimentos, decide a pausa automática, fala as instruções e escreve o percurso em arquivo durante o treino. A tela só mostra. O aplicativo é uma compilação separada do código do Vrumbi, e o do relógio também é o mesmo.
+
+Arquitetura, decisões, números e limites: **[TECNOLOGIA.md](TECNOLOGIA.md)**
+
+Mapa: OpenFreeMap, © OpenMapTiles, © OpenStreetMap.
 
 ## O site
 A [página](https://ramosbiro.github.io/vrumbi-treino/) é uma corrida de 5 km numa pista de atletismo: rolar é correr, e o cronômetro é de verdade. As telas mostram um perfil de exemplo.
