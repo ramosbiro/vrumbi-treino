@@ -17,7 +17,7 @@ header>*{pointer-events:auto}
 .marca img{display:block;border-radius:9px}
 .placar{margin-left:auto;display:flex;align-items:baseline;gap:1rem;background:var(--placa);color:var(--led);font-family:Placa;font-weight:700;padding:.1rem 1.1rem .2rem;border-radius:12px;font-variant-numeric:tabular-nums;line-height:1.1}
 .placar b{font-size:2.6rem;min-width:3.6ch;text-align:right}.placar span{font-size:1.6rem}.placar i{font-style:normal}
-.idioma{min-height:48px;min-width:48px;border:0;border-radius:12px;background:var(--placa);color:#fff;font:800 1rem Texto;cursor:pointer}
+.idioma{min-height:48px;min-width:48px;border:0;border-radius:12px;background:var(--placa);color:#fff;font:800 1rem Texto,system-ui,sans-serif;cursor:pointer}
 section{min-height:128svh;display:flex;align-items:center}
 #largada+section{margin-top:60vh}#chegada{margin-top:62vh}
 .caixa{margin-left:calc(var(--faixa) + 2.6vw);margin-right:clamp(1.2rem,5vw,5rem);width:100%}
@@ -40,8 +40,10 @@ section{min-height:128svh;display:flex;align-items:center}
 #chegada .caixa{margin-left:clamp(1.2rem,4vw,4rem);max-width:min(64vw,60rem)}
 #chegada p{margin-top:1.4rem;max-width:34em}#chegada .fim{margin:0 0 .6rem;font-weight:800;font-size:1.5rem}
 .acoes{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
-.botao{display:inline-flex;align-items:center;min-height:52px;padding:.5rem 1.4rem;border-radius:12px;border:2px solid #fff;background:#fff;color:#7c2415;font:800 1.1rem Texto;text-decoration:none;cursor:pointer}
+.botao{display:inline-flex;align-items:center;min-height:52px;padding:.5rem 1.4rem;border-radius:12px;border:2px solid #fff;background:#fff;color:#7c2415;font:800 1.1rem Texto,system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .botao:hover{background:#ffe9e2}.sutil{background:rgb(90 24 12/.5);color:#fff}.sutil:hover{background:rgb(90 24 12/.85)}
+:root{--help:#ff5964;--help-ink:#2b0308;--help-curve:12px;--gift:#223b30;--gift-ink:#fff}.support-band{background:var(--placa)}.support-band .help{font:800 1.1rem Texto,system-ui,sans-serif}
+header .lg{--lg-bg:var(--placa);--lg-ink:#fff}header .lg>button{padding:0 .8rem;background:var(--placa);border-radius:12px;min-height:48px}@media(max-width:820px){header .lg>button span{display:none}}
 footer{background:var(--placa);padding:1.5rem clamp(1.2rem,4vw,4rem);display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;align-items:center;font-size:1.05rem;color:#cfdcd5}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 @media (max-width:820px){
@@ -56,3 +58,10 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   #largada h1{font-size:25vw}#chegada{min-height:110svh}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* alfabetos sem a letra estreita da página: mesmo peso, corpo menor */
+#largada h1:is(:lang(ru),:lang(uk)){font-size:clamp(2.9rem,9.4vw,9.4rem);max-width:7em}#largada h1:is(:lang(ar),:lang(hi),:lang(zh),:lang(ja),:lang(ko)){font-size:clamp(3rem,10vw,10rem);max-width:6.6em}
+h2:is(:lang(ru),:lang(uk)){font-size:clamp(2rem,4vw,4.4rem)}h2:is(:lang(ar),:lang(hi),:lang(zh),:lang(ja),:lang(ko)){font-size:clamp(2.2rem,4.4vw,4.8rem)}
+h1:is(:lang(ru),:lang(uk)),h2:is(:lang(ru),:lang(uk)){line-height:1.04}
+/* da direita para a esquerda: os textos grandes ficam fora da raia do corredor, e os números na ordem deles */
+[dir=rtl] :is(#largada,#chegada) .caixa{margin-right:auto;max-width:58vw}[dir=rtl] .placar{direction:ltr}[dir=rtl] .conta :is(dt,dd){unicode-bidi:plaintext;text-align:right}
+@media(max-width:820px){[dir=rtl] :is(#largada,#chegada) .caixa{max-width:74vw}}

@@ -2,6 +2,9 @@
 const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)];
 const tela = $('#pista'), g = tela.getContext('2d'), calmo = matchMedia('(prefers-reduced-motion:reduce)').matches, raiz = document.documentElement;
 let lg = new URLSearchParams(location.search).get('lang') || localStorage.getItem('idioma') || (navigator.language.startsWith('pt') ? 'pt' : 'en'); if (lg !== 'pt') lg = 'en';
+let dizer = (t) => t, lingua = lg === 'pt' ? 'pt' : 'en'; // o texto no idioma escolhido, a partir do inglês
+const LOCAL = () => ({ pt: 'pt-BR', en: 'en-US', zh: 'zh-CN', ar: 'ar-u-nu-latn' }[lingua] || lingua);
+const T = (pt, en) => (lg === 'pt' ? pt : dizer(en)), idioma = $('.idioma'), virgula = () => (1.1).toLocaleString(LOCAL())[1];
 let W, H, L, marcas = [], fimY, largadaY, grao, dpr, celular;
 const suave = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
 const corredorY = () => H * (celular ? 0.5 : 0.6);
@@ -9,7 +12,7 @@ const corredorY = () => H * (celular ? 0.5 : 0.6);
 function medir() {
     W = raiz.clientWidth; H = innerHeight; celular = W <= 820; dpr = Math.min(devicePixelRatio || 1, 1.75); tela.width = W * dpr; tela.height = H * dpr; L = celular ? W * 0.21 : W * 0.125;
     const cy = corredorY(); marcas = $$('section').map((s) => { const r = s.getBoundingClientRect(); return r.top + scrollY; });
-    marcas[0] = cy; largadaY = $('h1').getBoundingClientRect().top + scrollY + (celular ? -18 : parseFloat(getComputedStyle($('h1')).fontSize) * 1.27); fimY = marcas[5] + (celular ? 120 : H * 0.14); marcas[5] = fimY;
+    marcas[0] = cy; largadaY = $('h1').getBoundingClientRect().top + scrollY + (celular || !/^(pt|en|es|fr|de|it|nl|pl|tr|id|vi)$/.test(lingua) ? -18 : parseFloat(getComputedStyle($('h1')).fontSize) * 1.27); fimY = marcas[5] + (celular ? 120 : H * 0.14); marcas[5] = fimY;
     // o grão da borracha: um ladrilho sorteado uma vez só
     grao = document.createElement('canvas'); grao.width = grao.height = 220; const q = grao.getContext('2d');
     for (let i = 0; i < 2600; i++) { q.fillStyle = Math.random() < 0.5 ? 'rgba(70,14,6,.17)' : 'rgba(255,190,165,.11)'; q.fillRect(Math.random() * 220, Math.random() * 220, 1.6, 1.6); }
@@ -72,30 +75,33 @@ const sombra = document.createElement('canvas');
 
 let inicio = 0, fim = 0, ult = 0, ultY = scrollY, sy = scrollY, km = 0, visto = '';
 const hms = (s, d) => { const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; return (h ? `${h}:${String(m).padStart(2, '0')}` : m) + ':' + (d ? x.toFixed(1).padStart(4, '0') : String(Math.floor(x)).padStart(2, '0')); };
-const num = (n, c) => n.toLocaleString(lg === 'pt' ? 'pt-BR' : 'en', { minimumFractionDigits: c, maximumFractionDigits: c });
+const num = (n, c) => n.toLocaleString(LOCAL(), { minimumFractionDigits: c, maximumFractionDigits: c });
 function resultado() {
-    const t = fim ? hms((fim - inicio) / 1000, true).replace('.', lg === 'pt' ? ',' : '.') : '';
-    const novo = t ? (lg === 'pt' ? `5 km em ${t}. Na rua leva um pouco mais.` : `5 km in ${t}. On the road it takes a bit longer.`) : (lg === 'pt' ? 'Falta pouco' : 'Almost there'); if (novo !== visto) $('#resultado').textContent = visto = novo;
+    const t = fim ? hms((fim - inicio) / 1000, true).replace('.', virgula()) : '';
+    const novo = t ? T('5 km em {0}. Na rua leva um pouco mais.', '5 km in {0}. On the road it takes a bit longer.').replace('{0}', t) : T('Falta pouco', 'Almost there'); if (novo !== visto) $('#resultado').textContent = visto = novo;
 }
 function laco(ms) {
     requestAnimationFrame(laco); if (document.hidden) return; const dt = Math.min(0.1, (ms - ult) / 1000) || 0.016; ult = ms;
     sy = scrollY; const passo = sy - ultY; ultY = sy; const y = sy + corredorY(); km = distancia(y);
     if (km > 0.01 && !inicio && passo) inicio = ms; if (km >= 5 && inicio && !fim) { fim = ms; resultado(); }
     fase += passo / (celular ? 46 : 62) + (forca > 0.03 ? dt * 1.2 * Math.sign(passo || 1) : 0); forca += ((calmo ? 0 : Math.min(1, Math.abs(passo) / 5)) - forca) * Math.min(1, dt * (passo ? 12 : 4));
-    $('#tempo').textContent = hms(inicio ? ((fim || ms) - inicio) / 1000 : 0, true).replace('.', lg === 'pt' ? ',' : '.'); $('#dist').textContent = num(km, 2);
+    $('#tempo').textContent = hms(inicio ? ((fim || ms) - inicio) / 1000 : 0, true).replace('.', virgula()); $('#dist').textContent = num(km, 2);
     g.setTransform(dpr, 0, 0, dpr, 0, 0); chao(sy); const d = (borda(y + 20) - borda(y - 20)) / 40, dentro = suave(H * 0.85, marcas[1], y) * (1 - suave(fimY - H * 0.74, fimY - H * 0.05, y));
     corredor(borda(y) + raia() * L, y - sy, -Math.atan(d), mix(Math.PI * 1.08, celular ? Math.PI * 1.62 : Math.PI * 2.07, dentro));
 }
 function contas() {
-    const s = +$('#cinco').value; $('#cincoT').textContent = hms(s); const r = (d) => hms(s * (d / 5) ** 1.06), itens = lg === 'pt' ? ['Ritmo', '10 km', 'Meia', 'Maratona'] : ['Pace', '10 km', 'Half', 'Marathon'], v = [hms(s / 5) + '/km', r(10), r(21.0975), r(42.195)];
+    const s = +$('#cinco').value; $('#cincoT').textContent = hms(s); const r = (d) => hms(s * (d / 5) ** 1.06), itens = [T('Ritmo', 'Pace'), '10 km', T('Meia', 'Half'), T('Maratona', 'Marathon')], v = [hms(s / 5) + '/km', r(10), r(21.0975), r(42.195)];
     $('#provas').innerHTML = itens.map((n, i) => `<div><dt>${n}</dt><dd>${v[i]}</dd></div>`).join('');
 }
 function traduzir() {
     raiz.lang = lg === 'pt' ? 'pt-BR' : 'en'; $$('[data-en]').forEach((e) => { e.dataset.pt ??= e.textContent; e.textContent = lg === 'pt' ? e.dataset.pt : e.dataset.en; });
-    $('.idioma').textContent = lg === 'pt' ? 'EN' : 'PT'; $('.idioma').setAttribute('aria-label', lg === 'pt' ? 'English' : 'Português'); visto = ''; resultado(); contas(); medir();
+    document.title = T('Vrumbi Treino: esta página tem 5 km', 'Vrumbi Treino: this page is 5 km long');
+    idioma.textContent = lg === 'pt' ? 'EN' : 'PT'; idioma.setAttribute('aria-label', lg === 'pt' ? 'English' : 'Português'); visto = ''; resultado(); contas(); medir();
 }
-$('.idioma').addEventListener('click', () => { lg = lg === 'pt' ? 'en' : 'pt'; localStorage.setItem('idioma', lg); traduzir(); });
+idioma.addEventListener('click', () => { lg = lg === 'pt' ? 'en' : 'pt'; localStorage.setItem('idioma', lg); traduzir(); });
 $('#cinco').addEventListener('input', contas);
 $('#denovo').addEventListener('click', () => { scrollTo({ top: 0, behavior: 'instant' }); inicio = fim = 0; visto = ''; resultado(); ultY = 0; });
 addEventListener('resize', medir); addEventListener('load', medir); const olho = new ResizeObserver(medir); [$('main'), ...$$('.caixa')].forEach((e) => olho.observe(e)); document.fonts.ready.then(medir); document.fonts.addEventListener('loadingdone', medir);
 medir(); traduzir(); requestAnimationFrame(laco);
+// os outros idiomas, com as bandeiras, e o movimento; sem eles o botão acima continua valendo
+import('/idiomas/vida.js?v=2').then((m) => m.page(idioma, new URL('textos.js?v=1', document.baseURI).href, (k, diz) => { lingua = k; lg = k === 'pt' ? 'pt' : 'en'; dizer = diz; traduzir(); }, { cards: '.lado > *, .gift' })).catch(() => {});
