@@ -46,6 +46,9 @@ Mapa: OpenFreeMap, © OpenMapTiles, © OpenStreetMap.
 ## O site
 A [página](https://ramosbiro.github.io/vrumbi-treino/) é uma corrida de 5 km numa pista de atletismo: rolar é correr, e o cronômetro é de verdade. As telas mostram um perfil de exemplo.
 
+## Apoie
+Este projeto é feito por uma pessoa só, nas horas livres, e é gratuito, sem anúncios e sem cadastro. Se ele foi útil para você, o seu apoio, de qualquer valor, ajuda a dar continuidade ao trabalho. **[Apoiar por Pix](https://ramosbiro.github.io/apoio/?lang=pt)**
+
 ---
 Feito por [Leandro Ramos](https://github.com/ramosbiro) · [LinkedIn](https://www.linkedin.com/in/ramosbiro)
 
